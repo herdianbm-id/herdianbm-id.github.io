@@ -1,23 +1,57 @@
 [
   {
-    "id": "servis-unit",
-    "title": "Checklist Servis & Unit",
+    "title": "Shopee Express (SPX) — Operasional Gudang (Non-Kontrak)",
+    "sector": "Logistik & Manufaktur",
+    "status": "Catatan Pengalaman",
+    "evidenceDir": "bukti/spx-gudang",
+    "summary": "Sortir dan scanning 800–1.000 paket/hari sesuai rute dan shift, QC dasar untuk mencegah cacat/salah rute, serta loading/unloading dan 5S/5R + K3.",
+    "role": "Operasional Gudang / Sorter (Agt 2022 – Feb 2026)",
+    "tools": "Scanner, QC Dasar, SOP/K3, 5S/5R, APD",
+    "outcome": "Terbiasa menjaga ritme kerja shift dan kerapihan area operasional.",
+    "repo": ""
+  },
+  {
+    "title": "Bengkel Agung Jaya Motor — Helper Teknisi (PKL)",
     "sector": "Otomotif",
-    "summary": "Form sederhana untuk mendata riwayat perawatan kendaraan dan jadwal cek berkala.",
-    "repo": "https://github.com/usernamekamu"
+    "status": "Terdokumentasi",
+    "evidenceDir": "bukti/agung-jaya-motor",
+    "summary": "Membantu pemeliharaan berkala, diagnosis dasar, dan perbaikan komponen (10–15 unit/hari) sesuai SOP bengkel di Cirebon.",
+    "role": "Helper Teknisi Magang (Mar 2019 – Mei 2019)",
+    "tools": "Hand Tools, SOP Bengkel, K3, 5S/5R",
+    "outcome": "Catatan Zero Accident melalui disiplin K3 dan pelaporan harian.",
+    "repo": "https://github.com/herdianbm-id"
   },
   {
-    "id": "log-shift",
-    "title": "Log Shift Manufaktur",
-    "sector": "Manufaktur Otomotif & F&B",
-    "summary": "Pencatatan output harian, temuan lini produksi, dan serah terima antar-shift.",
-    "repo": "https://github.com/usernamekamu"
+    "title": "Proyek Perawatan & Assembly Mekanis Mandiri",
+    "sector": "Otomotif",
+    "status": "Catatan Pengalaman",
+    "evidenceDir": "bukti/assembly-mandiri",
+    "summary": "Pembongkaran, perakitan ulang, dan pengecekan presisi komponen mesin secara mandiri (2017–2020).",
+    "role": "Mekanik Mandiri (2017 – 2020)",
+    "tools": "Torque Wrench, Vernier Caliper, Multitester, Impact Wrench",
+    "outcome": "Terampil mengoperasikan alat ukur dan perkakas mekanis presisi.",
+    "repo": ""
   },
   {
-    "id": "stok-bahan",
-    "title": "Kontrol Stok Bahan Baku",
-    "sector": "Aplikasi Sederhana",
-    "summary": "Web app ringan untuk memantau stok masuk/keluar, batch, dan rekap CSV.",
-    "repo": "https://github.com/usernamekamu"
+    "title": "Karang Taruna — Relawan Operasional & Perlengkapan",
+    "sector": "Logistik & Manufaktur",
+    "status": "Catatan Pengalaman",
+    "evidenceDir": "bukti/karang-taruna",
+    "summary": "Mengatur, memeriksa, dan mencatat keluar-masuk perlengkapan kegiatan lapangan secara tertib.",
+    "role": "Relawan Operasional & Perlengkapan (2017 – 2020)",
+    "tools": "Pencatatan Inventaris, Pemeriksaan Barang, Koordinasi Lapangan",
+    "outcome": "Ketersediaan dan kerapihan perlengkapan kegiatan terjaga.",
+    "repo": ""
+  },
+  {
+    "title": "Template Pencatatan Inventaris & Log Shift",
+    "sector": "Aplikasi & Administrasi",
+    "status": "Dalam Pengembangan",
+    "evidenceDir": "bukti/template-log-shift",
+    "summary": "Rencana/prototipe pencatatan stok keluar-masuk, target shift harian, dan rekap laporan operasional (bukti/tautan akan dilampirkan setelah proyek selesai).",
+    "role": "Pembuat Prototipe Mandiri (Dalam Pengembangan)",
+    "tools": "MS Excel, Google Sheets CSV, HTML/JavaScript",
+    "outcome": "Disiapkan untuk merapikan pencatatan dan mempercepat rekap data harian.",
+    "repo": "https://github.com/herdianbm-id"
   }
 ]
