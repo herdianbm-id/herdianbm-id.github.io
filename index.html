@@ -1,480 +1,571 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<!doctype html>
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Herdian Bagas Mulyana — Portfolio Otomotif, Manufaktur &amp; Aplikasi Sederhana</title>
-  <meta name="description" content="Portofolio Herdian Bagas Mulyana: lulusan SMK TBSM (2020), pengalaman bengkel otomotif, SOP/K3/5S Zero Accident, QC & alat ukur, serta pengolahan data sederhana." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://herdianbm-id.github.io/" />
-  <meta property="og:title" content="Herdian Bagas Mulyana — Portfolio Otomotif, Manufaktur &amp; Aplikasi Sederhana" />
-  <meta property="og:description" content="Operator Produksi, Operasional Gudang, QC, Otomotif, Manufaktur (Otomotif & F&B), serta pencatatan operasional sederhana." />
-  <meta property="og:locale" content="id_ID" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Herdian Bagas Mulyana — Operator Produksi, QC &amp; Operasional</title>
+  <meta name="description" content="Portofolio Herdian Bagas Mulyana: Operator Produksi, Quality Control (QC), SOP/K3 &amp; 5S (Zero Accident), operasional gudang, dan otomotif." />
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0d1629;
+      --surface-2: #12203b;
+      --text: #eef4ff;
+      --muted: #a6b7d4;
+      --line: rgba(166, 183, 212, 0.18);
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --radius: 16px;
+      --maxw: 1060px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(56, 189, 248, 0.14), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--maxw), 92vw);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 13, 25, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04101d;
+      border-color: transparent;
+    }
+
+    .btn-green {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 18px;
+      border-radius: 999px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      position: relative;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: var(--surface-2);
+    }
+
+    .avatar-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      font-weight: 700;
+      font-size: 1.6rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      color: #7dd3fc;
+      font-size: 0.86rem;
+      margin: 0 0 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      max-width: 20ch;
+      margin: 0 auto 14px;
+    }
+
+    .accent { color: var(--accent); }
+
+    .hero-sub {
+      max-width: 64ch;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1rem;
+      text-wrap: pretty;
+    }
+
+    .hero-sub em { font-style: italic; color: var(--text); }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Sections */
+    section { padding: 44px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .muted { color: var(--muted); font-size: 0.94rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #04101d;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    /* Modal */
+    dialog {
+      width: min(560px, 92vw);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      padding: 22px;
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+
+    .dialog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased">
-  <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-5">
-      <a href="#beranda" class="shrink-0 font-semibold text-white">HerdianBM.dev</a>
-      <nav class="hidden gap-6 text-sm text-slate-300 sm:flex">
-        <a href="#beranda" class="hover:text-white">Beranda</a>
-        <a href="#tentang" class="hover:text-white">Tentang</a>
-        <a href="#proyek" class="hover:text-white">Proyek</a>
-        <a href="#fokus" class="hover:text-white">Minat &amp; Fokus</a>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#beranda">HerdianBM</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#fokus">Minat &amp; Fokus</a>
       </nav>
-      <div class="flex shrink-0 items-center gap-2">
-        <a href="mailto:herdian.b.mulyana@gmail.com" class="rounded-lg bg-sky-500 px-3 py-2 text-xs font-medium text-slate-950 hover:bg-sky-400 sm:px-3.5 sm:text-sm">
-          Hubungi Saya
-        </a>
-        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" class="rounded-lg border border-slate-700 px-2.5 py-2 text-xs text-slate-200 hover:border-slate-500 sm:hidden">
-          Menu
-        </button>
-      </div>
-    </div>
-    <div id="mobile-menu" class="hidden border-t border-slate-800 px-4 py-3 text-sm text-slate-300 sm:hidden">
-      <div class="flex flex-col gap-2">
-        <a href="#beranda" class="py-1 hover:text-white">Beranda</a>
-        <a href="#tentang" class="py-1 hover:text-white">Tentang</a>
-        <a href="#proyek" class="py-1 hover:text-white">Proyek</a>
-        <a href="#fokus" class="py-1 hover:text-white">Minat &amp; Fokus</a>
-      </div>
+      <a class="btn btn-primary" href="#kontak">Hubungi Saya</a>
     </div>
   </header>
 
-  <main id="beranda" class="mx-auto max-w-5xl px-4 sm:px-5">
-    <section class="py-14 text-center sm:py-20">
-      <div class="mx-auto mb-5 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-sky-500/40 bg-slate-900 shadow-lg ring-4 ring-slate-900/70 sm:h-28 sm:w-28">
-        <img
-          id="foto-profil"
-          src="./foto-profil.jpg"
-          alt="Foto profil Herdian Bagas Mulyana"
-          class="h-full w-full object-cover object-top"
-          onerror="this.classList.add('hidden'); document.getElementById('foto-fallback').classList.remove('hidden');"
-        />
-        <span id="foto-fallback" class="hidden text-xl font-bold tracking-wide text-sky-300 sm:text-2xl">HB</span>
-      </div>
-
-      <span class="inline-block rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs text-sky-300">
-        Otomotif · Manufaktur (Otomotif &amp; F&amp;B) · Aplikasi Sederhana
-      </span>
-      <h1 class="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
-        Halo, saya <span class="text-sky-400">Herdian Bagas Mulyana</span>.
-      </h1>
-      <p class="mx-auto mt-4 max-w-2xl text-sm text-slate-300 sm:text-base">
-        Lulusan SMK TBSM yang siap kerja <em class="italic">shift</em>, lapangan, maupun penempatan pabrik/gudang di bidang otomotif, manufaktur (otomotif &amp; F&amp;B), serta administrasi sederhana.
-      </p>
-      <div class="mt-7 flex flex-wrap justify-center gap-2.5 sm:gap-3">
-        <a href="https://wa.me/6283874533944" target="_blank" rel="noreferrer" class="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-300 hover:bg-emerald-500/20">
-          WhatsApp
-        </a>
-        <a href="mailto:herdian.b.mulyana@gmail.com" class="rounded-lg border border-sky-500/50 bg-sky-500/10 px-4 py-2.5 text-sm font-medium text-sky-300 hover:bg-sky-500/20">
-          Email
-        </a>
-        <a href="https://www.linkedin.com/in/herdian-bagas-mulyana-6a3315456/" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-700 px-4 py-2.5 text-sm text-slate-200 hover:border-sky-500/60">
-          LinkedIn
-        </a>
-        <a href="https://github.com/herdianbm-id" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-700 px-4 py-2.5 text-sm text-slate-200 hover:border-slate-500">
-          GitHub
-        </a>
-        <a href="./CV_HERDIANBAGASMULYANA_OP.pdf" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-700 px-4 py-2.5 text-sm text-slate-200 hover:border-sky-500/60">
-          Lihat CV (PDF)
-        </a>
-      </div>
-    </section>
-
-    <section id="tentang" class="grid gap-6 border-t border-slate-800 py-12 md:grid-cols-3">
-      <div class="min-w-0 space-y-2">
-        <h2 class="text-xl font-semibold text-white">Tentang Saya</h2>
-        <p class="text-sm text-slate-400">Kota Depok, Jawa Barat</p>
-        <div class="space-y-1.5 rounded-lg border border-slate-800/80 bg-slate-900/40 p-3 text-xs text-slate-300">
-          <p><span class="text-slate-400">Masuk kerja:</span> Bergabung segera (2 &amp; 3 shift)</p>
-          <p><span class="text-slate-400">SIM / kendaraan:</span> SIM C aktif</p>
-          <p><span class="text-slate-400">Berkas:</span> Ijazah, Sertifikat, Prakerin, CV · SKCK menyusul/lampirkan</p>
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container">
+        <div class="avatar-wrap">
+          <img
+            src="./foto-profil.jpg"
+            alt="Foto profil Herdian Bagas Mulyana"
+            class="avatar"
+            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+          />
+          <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">HB</div>
         </div>
-      </div>
-      <div class="min-w-0 space-y-4 text-slate-300 md:col-span-2">
-        <p class="text-left leading-relaxed">
-          Lulusan SMK Bina Warga Lemahabang, Cirebon — Teknik Bisnis Sepeda Motor (2020, rata-rata 82,73). Disiplin menerapkan SOP, K3, dan budaya 5S/5R dengan catatan <em class="italic">Zero Accident</em>, terampil mengoperasikan alat ukur serta perkakas mekanis (<em class="italic">torque wrench</em>, <em class="italic">vernier caliper</em>, <em class="italic">multitester</em>, <em class="italic">impact wrench</em>), melakukan pemeriksaan <em class="italic">Quality Control</em>, dan mendukung pencatatan data kerja sederhana menggunakan MS Office.
+
+        <p class="pill">Operator Produksi · Quality Control (QC) · SOP, K3 &amp; 5S</p>
+
+        <h1 class="hero-title">
+          Halo, saya <span class="accent">Herdian Bagas Mulyana</span>.
+        </h1>
+
+        <p class="hero-sub">
+          Lulusan SMK TBSM dengan pengalaman bengkel, sortir gudang, dan rekap kerja — siap untuk posisi
+          <strong>Operator Produksi</strong> dan <strong>QC Pabrik</strong>, disiplin SOP/K3 &amp; 5S
+          (<em>Zero Accident</em>), alat ukur presisi, serta siap kerja <em>shift</em> 2/3.
         </p>
-        <div class="flex flex-wrap gap-2">
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">SMK TBSM 2020 (82,73)</span>
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">SOP · K3 · 5S/5R (Zero Accident)</span>
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">Torque Wrench · Vernier Caliper · Multitester</span>
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">Quality Control &amp; Sortir</span>
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">MS Office &amp; Pencatatan Data</span>
+
+        <div class="cta-row">
+          <a class="btn btn-green" href="https://wa.me/6280000000000" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="mailto:herdianbm.id@example.com">Email</a>
+          <a class="btn" href="https://www.linkedin.com/in/herdian-bagas-mulyana-6a3315456/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/herdianbm-id" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="./CV_HERDIANBAGASMULYANA_OP.pdf" target="_blank" rel="noopener">Lihat CV (PDF)</a>
         </div>
       </div>
     </section>
 
-    <section class="grid gap-3 border-t border-slate-800 py-8 sm:grid-cols-3">
-      <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        <p class="text-xs text-sky-400">Kesiapan Area</p>
-        <p class="mt-1 text-lg font-semibold text-white">Pabrik &amp; Gudang</p>
-        <p class="mt-0.5 text-xs text-slate-400">Shift 2/3, lapangan &amp; mobilitas</p>
-      </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        <p class="text-xs text-sky-400">Rekam Keselamatan</p>
-        <p class="mt-1 text-lg font-semibold text-white">Zero Accident</p>
-        <p class="mt-0.5 text-xs text-slate-400">Fokus area rapi &amp; pemeriksaan mutu</p>
-      </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        <p class="text-xs text-sky-400">Alur Data</p>
-        <p class="mt-1 text-lg font-semibold text-white">Rekap Harian</p>
-        <p class="mt-0.5 text-xs text-slate-400">Stok, log shift &amp; sinkron JSON</p>
-      </div>
-    </section>
-
-    <section id="proyek" class="border-t border-slate-800 py-12">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h2 class="text-xl font-semibold text-white">Pengalaman &amp; Proyek</h2>
-          <p class="mt-1 text-sm text-slate-400">Filter sektor atau cari judul/alat kerja.</p>
+    <section id="tentang">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tentang</h2>
+          <span class="muted">SMK Bina Warga Lemahabang · TBSM (2020, rata-rata 82,73)</span>
         </div>
-        <input id="cari-proyek" type="search" placeholder="Cari pengalaman / alat..." class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none sm:w-60" />
-      </div>
-      <div id="filter-sektor" class="mt-4 flex flex-wrap gap-2">
-        <button type="button" data-sector="all" class="filter-btn rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-medium text-slate-950">Semua</button>
-        <button type="button" data-sector="Otomotif" class="filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60">Otomotif</button>
-        <button type="button" data-sector="Logistik & Manufaktur" class="filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60">Logistik &amp; Manufaktur</button>
-        <button type="button" data-sector="Aplikasi" class="filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60">Aplikasi &amp; Administrasi</button>
-      </div>
-      <div id="daftar-proyek" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="rounded-xl border border-slate-800 bg-slate-900/40 p-5 text-sm text-slate-400">Memuat data...</div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Ringkasan Profil</h3>
+            <p class="muted">
+              Terbiasa bekerja sesuai instruksi kerja, menjaga ketertiban area (5S/5R &amp; APD), melakukan pemeriksaan
+              visual serta alat ukur dasar, dan menyusun catatan <em>checksheet</em> atau rekap harian.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Alat &amp; Standar Kerja</h3>
+            <p class="muted">
+              <em>Vernier caliper</em>, <em>torque wrench</em>, <em>multitester</em>, <em>impact wrench</em>,
+              <em>scanning</em> &amp; sortir, serta pencatatan data di spreadsheet/CSV.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="fokus" class="border-t border-slate-800 py-12">
-      <h2 class="text-xl font-semibold text-white">Minat, Fokus &amp; Sertifikasi</h2>
-      <p class="mt-1 text-sm text-slate-400">Sertifikasi (2020): Kompetensi Keahlian TBSM, Komputer &amp; Pengolahan Data (MS Office), Akuntansi Dasar &amp; Manajemen Inventaris, General English Course.</p>
-      <div class="mt-4 flex flex-wrap gap-2.5">
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Otomotif &amp; Alat Ukur</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Operator Produksi &amp; QC</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Operasional Gudang</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Manufaktur Otomotif &amp; F&amp;B</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Administrasi &amp; Aplikasi Sederhana</span>
+    <section id="proyek">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pengalaman &amp; Proyek</h2>
+          <span class="muted" id="sumberData">Sumber data: ./project.json</span>
+        </div>
+        <div class="filters" id="filterBar" role="tablist" aria-label="Filter proyek"></div>
+        <div class="grid-2" id="proyekGrid"></div>
+      </div>
+    </section>
+
+    <section id="fokus">
+      <div class="container">
+        <div class="section-head">
+          <h2>Minat, Fokus &amp; Sertifikasi</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Fokus Peran</h3>
+            <p class="muted">Operator Produksi, Quality Control (QC) / Inspeksi, Operasional Gudang, dan Teknisi Dasar.</p>
+          </div>
+          <div class="card">
+            <h3>Sertifikasi &amp; Kesiapan</h3>
+            <p class="muted">Kompetensi TBSM, pemahaman SOP/K3 &amp; 5S/5R (<em>Zero Accident</em>), siap rotasi <em>shift</em>.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800 py-8 text-xs text-slate-400">
-    <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-      <div class="min-w-0 space-y-1">
-        <p class="font-medium text-slate-200">Siap Operator Produksi · Operasional Gudang · QC · Otomotif · Manufaktur (Otomotif &amp; F&amp;B)</p>
-        <p>Siap kerja shift / lapangan &amp; ditempatkan di mana saja sesuai kebutuhan perusahaan</p>
-        <p class="text-[11px] text-slate-500">Dokumen PDF mengikuti versi lamaran terbaru di repositori.</p>
+  <footer id="kontak">
+    <div class="container footer-row">
+      <div>
+        <strong>Herdian Bagas Mulyana</strong> · Kota Depok / Jawa Barat
       </div>
-      <div class="flex shrink-0 flex-wrap items-center gap-2.5 sm:gap-3">
-        <a href="./CV_HERDIANBAGASMULYANA_OP.pdf" download="CV_HERDIANBAGASMULYANA_OP.pdf" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-slate-200 hover:border-sky-500/60">
-          Unduh CV
-        </a>
-        <button id="copy-email" type="button" data-email="herdian.b.mulyana@gmail.com" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-slate-200 hover:border-sky-500/60">
-          Salin Email
-        </button>
+      <div class="cta-row">
+        <button class="btn" type="button" id="copyEmailBtn">Salin Email</button>
+        <a class="btn" href="./CV_HERDIANBAGASMULYANA_OP.pdf" download>Unduh CV</a>
       </div>
-    </div>
-    <div class="mx-auto mt-5 flex max-w-5xl flex-col justify-between gap-2 border-t border-slate-900 px-4 pt-4 text-[11px] text-slate-500 sm:flex-row sm:px-5">
-      <span>Sumber data proyek: data/proyek.json (dengan fallback data CV lokal)</span>
-      <span>© <span id="tahun-footer">2026</span> Herdian Bagas Mulyana</span>
     </div>
   </footer>
 
-  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-judul">
-    <div class="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-6">
-      <div class="flex items-center justify-between gap-2">
-        <p id="modal-sektor" class="text-xs text-sky-400"></p>
-        <span id="modal-status" class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-[11px] text-slate-300"></span>
+  <dialog id="detailModal">
+    <div class="dialog-top">
+      <div>
+        <div class="meta" id="modalSector"></div>
+        <h3 id="modalTitle" style="margin:0;"></h3>
       </div>
-      <h3 id="modal-judul" class="mt-1 break-words text-lg font-semibold text-white"></h3>
-      <p id="modal-desk" class="mt-2 break-words text-sm text-slate-300"></p>
-      <div class="mt-4 space-y-1.5 rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs text-slate-300">
-        <p><span class="text-slate-400">Peran:</span> <span id="modal-role">-</span></p>
-        <p><span class="text-slate-400">Alat:</span> <span id="modal-tools">-</span></p>
-        <p><span class="text-slate-400">Hasil:</span> <span id="modal-outcome">-</span></p>
-      </div>
-      <div class="mt-5 flex justify-end gap-2">
-        <button id="modal-tutup" type="button" onclick="tutupModal()" class="rounded-lg border border-slate-700 px-3 py-1.5 text-sm">Tutup</button>
-        <a id="modal-link" href="#" target="_blank" rel="noreferrer" class="hidden rounded-lg bg-sky-500 px-3 py-1.5 text-sm font-medium text-slate-950">Buka GitHub</a>
-      </div>
+      <button class="btn" type="button" id="closeModalBtn">Tutup</button>
     </div>
-  </div>
+    <p class="muted" id="modalRole" style="margin-top:10px;"></p>
+    <p id="modalSummary"></p>
+    <p><strong>Pengaruh / Hasil:</strong> <span id="modalOutcome"></span></p>
+    <div class="tags" id="modalTags"></div>
+  </dialog>
 
   <script>
-    const PROYEK_JSON_URL = "./data/proyek.json";
+    const PROJECT_JSON_URL = "./project.json";
+    const EMAIL_ADDRESS = "herdianbm.id@example.com";
 
-    const PROYEK_FALLBACK = [
+    const FALLBACK_PROJECTS = [
       {
-        title: "Shopee Express (SPX) — Operasional Gudang (Non-Kontrak)",
-        sector: "Logistik & Manufaktur",
-        status: "Catatan Pengalaman",
-        summary: "Sortir dan scanning 800–1.000 paket/hari sesuai rute dan shift, QC dasar untuk mencegah cacat/salah rute, serta loading/unloading dan 5S/5R + K3.",
+        title: "Shopee Express (SPX) — Operasional Gudang",
+        sector: "Logistik & QC Dasar",
+        status: "Pengalaman",
         role: "Operasional Gudang / Sorter (Agt 2022 – Feb 2026)",
-        tools: "Scanner, QC Dasar, SOP/K3, 5S/5R, APD",
-        outcome: "Terbiasa menjaga ritme kerja shift dan kerapihan area operasional.",
-        repo: ""
+        summary: "Scanning, sortir rute, QC dasar paket, dan loading/unloading sesuai ritme shift serta 5S/5R.",
+        outcome: "Menjaga akurasi rute, kerapihan area kerja, dan kelancaran serah terima antar-shift.",
+        tools: ["Scanning", "QC Dasar", "5S/5R", "SOP/K3"]
       },
       {
-        title: "Bengkel Agung Jaya Motor — Helper Teknisi (PKL)",
-        sector: "Otomotif",
-        status: "Terdokumentasi",
-        summary: "Membantu pemeliharaan berkala, diagnosis dasar, dan perbaikan komponen (10–15 unit/hari) sesuai SOP bengkel di Cirebon.",
-        role: "Helper Teknisi Magang (Mar 2019 – Mei 2019)",
-        tools: "Hand Tools, SOP Bengkel, K3, 5S/5R",
-        outcome: "Catatan Zero Accident melalui disiplin K3 dan pelaporan harian.",
-        repo: "https://github.com/herdianbm-id"
-      },
-      {
-        title: "Proyek Perawatan & Assembly Mekanis Mandiri",
-        sector: "Otomotif",
-        status: "Catatan Pengalaman",
-        summary: "Pembongkaran, perakitan ulang, dan pengecekan presisi komponen mesin secara mandiri (2017–2020).",
-        role: "Mekanik Mandiri (2017 – 2020)",
-        tools: "Torque Wrench, Vernier Caliper, Multitester, Impact Wrench",
-        outcome: "Terampil mengoperasikan alat ukur dan perkakas mekanis presisi.",
-        repo: ""
-      },
-      {
-        title: "Karang Taruna — Relawan Operasional & Perlengkapan",
-        sector: "Logistik & Manufaktur",
-        status: "Catatan Pengalaman",
-        summary: "Mengatur, memeriksa, dan mencatat keluar-masuk perlengkapan kegiatan lapangan secara tertib.",
-        role: "Relawan Operasional & Perlengkapan (2017 – 2020)",
-        tools: "Pencatatan Inventaris, Pemeriksaan Barang, Koordinasi Lapangan",
-        outcome: "Ketersediaan dan kerapihan perlengkapan kegiatan terjaga.",
-        repo: ""
-      },
-      {
-        title: "Template Pencatatan Inventaris & Log Shift",
-        sector: "Aplikasi & Administrasi",
-        status: "Dalam Pengembangan",
-        summary: "Rencana/prototipe pencatatan stok keluar-masuk, target shift harian, dan rekap laporan operasional (bukti/tautan akan dilampirkan setelah proyek selesai).",
-        role: "Pembuat Prototipe Mandiri (Dalam Pengembangan)",
-        tools: "MS Excel, Google Sheets CSV, HTML/JavaScript",
-        outcome: "Disiapkan untuk merapikan pencatatan dan mempercepat rekap data harian.",
-        repo: "https://github.com/herdianbm-id"
+        title: "Bengkel Agung Jaya Motor — PKL & Perawatan",
+        sector: "Otomotif & QC",
+        status: "Pengalaman",
+        role: "Helper Teknisi / PKL",
+        summary: "Perawatan berkala, pemeriksaan komponen, dan perakitan ulang menggunakan alat ukur standar.",
+        outcome: "Mengurangi rework melalui pengecekan ukuran dan torsi sebelum serah terima unit.",
+        tools: ["Vernier Caliper", "Torque Wrench", "Multitester", "K3"]
       }
     ];
 
-    let semuaProyek = [];
-    let sektorAktif = "all";
-    let pemicuModalTerakhir = null;
+    let allProjects = [];
+    let activeSector = "Semua";
 
-    function statusBadgeClass(statusText) {
-      const s = (statusText || "").toLowerCase();
-      if (s.includes("dokumentasi") || s.includes("selesai")) {
-        return "rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-300";
-      }
-      if (s.includes("pengembangan") || s.includes("proses")) {
-        return "rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-300";
-      }
-      return "rounded-full border border-slate-700 bg-slate-950/70 px-2 py-0.5 text-[10px] text-slate-300";
-    }
+    const gridEl = document.getElementById("proyekGrid");
+    const filterEl = document.getElementById("filterBar");
+    const sumberEl = document.getElementById("sumberData");
+    const modal = document.getElementById("detailModal");
 
-    function sanitasiURL(url) {
-      if (!url) return "";
-      try {
-        const parsed = new URL(url);
-        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
-      } catch {
-        return "";
-      }
-    }
-
-    function resetFilterProyek() {
-      sektorAktif = "all";
-      const inputCari = document.getElementById("cari-proyek");
-      if (inputCari) inputCari.value = "";
-      document.querySelectorAll(".filter-btn").forEach((b) => {
-        const aktif = b.dataset.sector === "all";
-        b.className = aktif
-          ? "filter-btn rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-medium text-slate-950"
-          : "filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60";
-      });
-      renderProyek();
-    }
-
-    function renderProyek() {
-      const q = (document.getElementById("cari-proyek").value || "").trim().toLowerCase();
-      const filtered = semuaProyek.filter((item) => {
-        const cocokSektor = sektorAktif === "all" || item.sector.toLowerCase().includes(sektorAktif.toLowerCase());
-        const teks = `${item.title} ${item.sector} ${item.status} ${item.summary} ${item.tools}`.toLowerCase();
-        return cocokSektor && (!q || teks.includes(q));
-      });
-
-      const wadah = document.getElementById("daftar-proyek");
-      if (!filtered.length) {
-        wadah.innerHTML = "";
-        const box = document.createElement("div");
-        box.className = "rounded-xl border border-slate-800 bg-slate-900/40 p-5 text-sm text-slate-400 sm:col-span-2 lg:col-span-3";
-
-        const msg = document.createElement("p");
-        msg.textContent = "Tidak ada data yang cocok dengan filter atau pencarian.";
-
-        const btnReset = document.createElement("button");
-        btnReset.type = "button";
-        btnReset.className = "mt-3 rounded-lg border border-sky-500/50 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-300 hover:bg-sky-500/20";
-        btnReset.textContent = "Reset Filter";
-        btnReset.addEventListener("click", resetFilterProyek);
-
-        box.append(msg, btnReset);
-        wadah.appendChild(box);
-        return;
-      }
-
-      wadah.innerHTML = "";
-      filtered.forEach((item) => {
+    function renderFilters() {
+      const sectors = ["Semua", ...new Set(allProjects.map((p) => p.sector).filter(Boolean))];
+      filterEl.innerHTML = "";
+      sectors.forEach((sec) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "flex min-w-0 flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-5 text-left hover:border-sky-500/60";
-
-        const top = document.createElement("div");
-        const row = document.createElement("div");
-        row.className = "flex items-center justify-between gap-2";
-
-        const badge = document.createElement("span");
-        badge.className = "text-xs text-sky-400";
-        badge.textContent = item.sector;
-
-        const status = document.createElement("span");
-        status.className = statusBadgeClass(item.status);
-        status.textContent = item.status || "Catatan";
-
-        row.append(badge, status);
-
-        const h3 = document.createElement("h3");
-        h3.className = "mt-2 break-words font-semibold text-white";
-        h3.textContent = item.title;
-
-        const p = document.createElement("p");
-        p.className = "mt-2 break-words text-xs text-slate-400";
-        p.textContent = item.tools ? `Alat: ${item.tools}` : "Klik untuk melihat detail.";
-
-        top.append(row, h3, p);
-
-        const foot = document.createElement("span");
-        foot.className = "mt-4 text-xs text-sky-300/90";
-        foot.textContent = "Lihat detail →";
-
-        btn.append(top, foot);
-        btn.addEventListener("click", (e) => bukaModal(item, e.currentTarget));
-        wadah.appendChild(btn);
-      });
-    }
-
-    async function muatProyek() {
-      try {
-        const res = await fetch(PROYEK_JSON_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("JSON belum tersedia");
-        const data = await res.json();
-        semuaProyek = Array.isArray(data) && data.length ? data : PROYEK_FALLBACK;
-      } catch {
-        semuaProyek = PROYEK_FALLBACK;
-      }
-      renderProyek();
-    }
-
-    function bukaModal(item, triggerEl) {
-      pemicuModalTerakhir = triggerEl || null;
-      document.getElementById("modal-sektor").textContent = item.sector;
-      const statusEl = document.getElementById("modal-status");
-      statusEl.textContent = item.status || "Catatan";
-      statusEl.className = statusBadgeClass(item.status);
-      document.getElementById("modal-judul").textContent = item.title;
-      document.getElementById("modal-desk").textContent = item.summary;
-      document.getElementById("modal-role").textContent = item.role || "-";
-      document.getElementById("modal-tools").textContent = item.tools || "-";
-      document.getElementById("modal-outcome").textContent = item.outcome || "-";
-
-      const linkEl = document.getElementById("modal-link");
-      const safeRepo = sanitasiURL(item.repo);
-      if (safeRepo) {
-        linkEl.href = safeRepo;
-        linkEl.classList.remove("hidden");
-      } else {
-        linkEl.removeAttribute("href");
-        linkEl.classList.add("hidden");
-      }
-
-      const modal = document.getElementById("modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.getElementById("modal-tutup").focus();
-    }
-
-    function tutupModal() {
-      const modal = document.getElementById("modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      if (pemicuModalTerakhir) pemicuModalTerakhir.focus();
-    }
-
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        sektorAktif = btn.dataset.sector;
-        document.querySelectorAll(".filter-btn").forEach((b) => {
-          const aktif = b.dataset.sector === sektorAktif;
-          b.className = aktif
-            ? "filter-btn rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-medium text-slate-950"
-            : "filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60";
+        btn.className = "filter-btn" + (sec === activeSector ? " active" : "");
+        btn.textContent = sec;
+        btn.addEventListener("click", () => {
+          activeSector = sec;
+          renderFilters();
+          renderCards();
         });
-        renderProyek();
+        filterEl.appendChild(btn);
       });
-    });
+    }
 
-    document.getElementById("cari-proyek").addEventListener("input", renderProyek);
+    function openModal(item) {
+      document.getElementById("modalSector").textContent = `${item.sector || ""} · ${item.status || ""}`;
+      document.getElementById("modalTitle").textContent = item.title || "";
+      document.getElementById("modalRole").textContent = item.role || "";
+      document.getElementById("modalSummary").textContent = item.summary || "";
+      document.getElementById("modalOutcome").textContent = item.outcome || "-";
 
-    const menuToggle = document.getElementById("menu-toggle");
-    const mobileMenu = document.getElementById("mobile-menu");
-    menuToggle.addEventListener("click", () => {
-      const terbuka = !mobileMenu.classList.contains("hidden");
-      mobileMenu.classList.toggle("hidden", terbuka);
-      menuToggle.setAttribute("aria-expanded", String(!terbuka));
-    });
-    mobileMenu.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        menuToggle.setAttribute("aria-expanded", "false");
+      const tagsEl = document.getElementById("modalTags");
+      tagsEl.innerHTML = "";
+      const tools = Array.isArray(item.tools)
+        ? item.tools
+        : String(item.tools || "").split(",").map((t) => t.trim()).filter(Boolean);
+      tools.forEach((t) => {
+        const span = document.createElement("span");
+        span.className = "tag";
+        span.textContent = t;
+        tagsEl.appendChild(span);
       });
-    });
 
-    const copyBtn = document.getElementById("copy-email");
-    copyBtn.addEventListener("click", async () => {
-      const email = copyBtn.dataset.email;
+      modal.showModal();
+    }
+
+    function renderCards() {
+      const list = activeSector === "Semua"
+        ? allProjects
+        : allProjects.filter((p) => p.sector === activeSector);
+
+      gridEl.innerHTML = "";
+      list.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.style.cursor = "pointer";
+
+        const tools = Array.isArray(item.tools)
+          ? item.tools
+          : String(item.tools || "").split(",").map((t) => t.trim()).filter(Boolean);
+
+        card.innerHTML = `
+          <div class="meta">${item.sector || "Proyek"} · ${item.status || ""}</div>
+          <h3>${item.title || ""}</h3>
+          <p class="muted">${item.summary || ""}</p>
+          <div class="tags">${tools.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+        `;
+        card.addEventListener("click", () => openModal(item));
+        gridEl.appendChild(card);
+      });
+    }
+
+    async function initProjects() {
       try {
-        await navigator.clipboard.writeText(email);
-        const labelAsli = copyBtn.textContent;
-        copyBtn.textContent = "Email Tersalin";
-        setTimeout(() => { copyBtn.textContent = labelAsli; }, 1800);
+        const res = await fetch(PROJECT_JSON_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) throw new Error("Empty");
+        allProjects = data;
+        sumberEl.textContent = `Sumber data: ${PROJECT_JSON_URL}`;
       } catch {
-        window.location.href = `mailto:${email}`;
+        allProjects = FALLBACK_PROJECTS;
+        sumberEl.textContent = "Sumber data: fallback internal (project.json belum terbaca)";
+      }
+      renderFilters();
+      renderCards();
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(EMAIL_ADDRESS);
+        e.target.textContent = "Email Tersalin";
+        setTimeout(() => { e.target.textContent = "Salin Email"; }, 1800);
+      } catch {
+        e.target.textContent = EMAIL_ADDRESS;
       }
     });
 
-    const modalEl = document.getElementById("modal");
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) tutupModal();
-    });
-    modalEl.addEventListener("keydown", (e) => {
-      if (e.key !== "Tab") return;
-      const focusables = Array.from(modalEl.querySelectorAll("a[href]:not(.hidden), button:not([disabled])"));
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modalEl.classList.contains("hidden")) tutupModal();
-    });
-
-    const tahunEl = document.getElementById("tahun-footer");
-    if (tahunEl) tahunEl.textContent = String(new Date().getFullYear());
-
-    muatProyek();
+    initProjects();
   </script>
 </body>
 </html>
