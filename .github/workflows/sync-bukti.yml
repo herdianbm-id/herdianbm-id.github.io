@@ -1,0 +1,55 @@
+name: Sync Status Terdokumentasi
+
+on:
+  push:
+    paths:
+      - "bukti/**"
+      - "data/proyek.json"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Update status proyek berdasarkan folder bukti
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const filePath = "data/proyek.json";
+            const items = JSON.parse(fs.readFileSync(filePath, "utf8"));
+            let changed = false;
+
+            for (const item of items) {
+              if (!item.evidenceDir) continue;
+              const fullDir = path.join(".", item.evidenceDir);
+              if (fs.existsSync(fullDir) && fs.statSync(fullDir).isDirectory()) {
+                const files = fs.readdirSync(fullDir).filter((f) => !f.startsWith("."));
+                if (files.length > 0 && item.status !== "Terdokumentasi") {
+                  item.status = "Terdokumentasi";
+                  changed = true;
+                }
+              }
+            }
+
+            if (changed) {
+              fs.writeFileSync(filePath, JSON.stringify(items, null, 2) + "\n");
+            }
+          '
+      - name: Commit perubahan jika ada
+        run: |
+          if git diff --quiet data/proyek.json; then
+            echo "Tidak ada perubahan status."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/proyek.json
+          git commit -m "chore: update status proyek terdokumentasi"
+          git push
