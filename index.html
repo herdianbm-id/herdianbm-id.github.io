@@ -1,49 +1,108 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Herdian Bagas Mulyana — Portfolio Otomotif, Manufaktur &amp; Aplikasi Sederhana</title>
-  <meta name="description" content="Portofolio Herdian Bagas Mulyana: lulusan SMK TBSM (2020), pengalaman bengkel otomotif, SOP/K3/5S Zero Accident, QC & alat ukur, serta pengolahan data sederhana." />
+  <title>Herdian Bagas Mulyana — Operator Produksi, QC Pabrik &amp; Operasional</title>
+  <meta name="description" content="Portofolio Herdian Bagas Mulyana: Operator Produksi & QC Pabrik, lulusan SMK TBSM (2020), SOP/K3/5S Zero Accident, alat ukur, serta pengolahan data sederhana." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://herdianbm-id.github.io/" />
-  <meta property="og:title" content="Herdian Bagas Mulyana — Portfolio Otomotif, Manufaktur &amp; Aplikasi Sederhana" />
-  <meta property="og:description" content="Operator Produksi, Operasional Gudang, QC, Otomotif, Manufaktur (Otomotif & F&B), serta pencatatan operasional sederhana." />
+  <meta property="og:title" content="Herdian Bagas Mulyana — Operator Produksi, QC Pabrik &amp; Operasional" />
+  <meta property="og:description" content="Operator Produksi, Quality Control (QC), Operasional Gudang, Otomotif, Manufaktur (Otomotif & F&B), serta pencatatan operasional sederhana." />
   <meta property="og:locale" content="id_ID" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = saved ? saved === "dark" : prefersDark;
+        document.documentElement.classList.toggle("dark", isDark);
+      } catch {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-page: #eef2f7;
+      --bg-header: rgba(255, 255, 255, 0.96);
+      --bg-card: #ffffff;
+      --bg-soft: #e2e8f0;
+      --border-ui: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --line-sec: #cbd5e1;
+    }
+    html.dark {
+      --bg-page: #020617;
+      --bg-header: rgba(2, 6, 23, 0.92);
+      --bg-card: #0f172a;
+      --bg-soft: #090d16;
+      --border-ui: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --line-sec: #1e293b;
+    }
+    body { background-color: var(--bg-page); color: var(--text-main); }
+    header { background-color: var(--bg-header); border-color: var(--line-sec); }
+    section, footer { border-color: var(--line-sec); }
+    .surface-card { background-color: var(--bg-card); border-color: var(--border-ui); }
+    .surface-soft { background-color: var(--bg-soft); border-color: var(--border-ui); }
+    .text-main { color: var(--text-main); }
+    .text-muted-ui { color: var(--text-muted); }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased">
-  <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+<body class="antialiased transition-colors duration-200">
+  <header class="sticky top-0 z-30 border-b backdrop-blur">
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-5">
-      <a href="#beranda" class="shrink-0 font-semibold text-white">HerdianBM.dev</a>
-      <nav class="hidden gap-6 text-sm text-slate-300 sm:flex">
-        <a href="#beranda" class="hover:text-white">Beranda</a>
-        <a href="#tentang" class="hover:text-white">Tentang</a>
-        <a href="#proyek" class="hover:text-white">Proyek</a>
-        <a href="#fokus" class="hover:text-white">Minat &amp; Fokus</a>
+      <a href="#beranda" class="text-main shrink-0 font-semibold">HerdianBM.dev</a>
+      <nav class="text-muted-ui hidden gap-6 text-sm sm:flex">
+        <a href="#beranda" class="hover:text-sky-600 dark:hover:text-white">Beranda</a>
+        <a href="#tentang" class="hover:text-sky-600 dark:hover:text-white">Tentang</a>
+        <a href="#proyek" class="hover:text-sky-600 dark:hover:text-white">Proyek</a>
+        <a href="#fokus" class="hover:text-sky-600 dark:hover:text-white">Minat &amp; Fokus</a>
       </nav>
       <div class="flex shrink-0 items-center gap-2">
-        <a href="mailto:herdian.b.mulyana@gmail.com" class="rounded-lg bg-sky-500 px-3 py-2 text-xs font-medium text-slate-950 hover:bg-sky-400 sm:px-3.5 sm:text-sm">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Ganti tema gelap atau terang"
+          title="Ganti tema gelap/terang"
+          class="surface-card text-main inline-flex h-9 w-9 items-center justify-center rounded-lg border hover:border-sky-500"
+        >
+          <svg id="icon-sun" class="hidden h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="h-4 w-4 text-sky-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="https://wa.me/6283874533944" target="_blank" rel="noreferrer" class="rounded-lg border border-emerald-700/50 bg-emerald-100 px-3 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-200 dark:border-emerald-500/50 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25 sm:px-3.5 sm:text-sm">
+          WhatsApp
+        </a>
+        <a href="mailto:herdian.b.mulyana@gmail.com" class="rounded-lg bg-sky-600 px-3 py-2 text-xs font-semibold text-white hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 sm:px-3.5 sm:text-sm">
           Hubungi Saya
         </a>
-        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" class="rounded-lg border border-slate-700 px-2.5 py-2 text-xs text-slate-200 hover:border-slate-500 sm:hidden">
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" class="surface-card text-main rounded-lg border px-2.5 py-2 text-xs sm:hidden">
           Menu
         </button>
       </div>
     </div>
-    <div id="mobile-menu" class="hidden border-t border-slate-800 px-4 py-3 text-sm text-slate-300 sm:hidden">
+    <div id="mobile-menu" class="text-muted-ui hidden border-t px-4 py-3 text-sm sm:hidden">
       <div class="flex flex-col gap-2">
-        <a href="#beranda" class="py-1 hover:text-white">Beranda</a>
-        <a href="#tentang" class="py-1 hover:text-white">Tentang</a>
-        <a href="#proyek" class="py-1 hover:text-white">Proyek</a>
-        <a href="#fokus" class="py-1 hover:text-white">Minat &amp; Fokus</a>
+        <a href="#beranda" class="py-1">Beranda</a>
+        <a href="#tentang" class="py-1">Tentang</a>
+        <a href="#proyek" class="py-1">Proyek</a>
+        <a href="#fokus" class="py-1">Minat &amp; Fokus</a>
       </div>
     </div>
   </header>
 
   <main id="beranda" class="mx-auto max-w-5xl px-4 sm:px-5">
     <section class="py-14 text-center sm:py-20">
-      <div class="mx-auto mb-5 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-sky-500/40 bg-slate-900 shadow-lg ring-4 ring-slate-900/70 sm:h-28 sm:w-28">
+      <div class="surface-card mx-auto mb-5 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-sky-600 shadow-lg ring-4 ring-slate-300/80 dark:border-sky-500/50 dark:ring-slate-800/80 sm:h-28 sm:w-28">
         <img
           id="foto-profil"
           src="./foto-profil.jpg"
@@ -51,149 +110,154 @@
           class="h-full w-full object-cover object-top"
           onerror="this.classList.add('hidden'); document.getElementById('foto-fallback').classList.remove('hidden');"
         />
-        <span id="foto-fallback" class="hidden text-xl font-bold tracking-wide text-sky-300 sm:text-2xl">HB</span>
+        <span id="foto-fallback" class="hidden text-xl font-bold tracking-wide text-sky-700 dark:text-sky-300 sm:text-2xl">HB</span>
       </div>
 
-      <span class="inline-block rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs text-sky-300">
-        Otomotif · Manufaktur (Otomotif &amp; F&amp;B) · Aplikasi Sederhana
+      <span class="inline-block rounded-full border border-sky-700/35 bg-sky-100 px-3 py-1 text-xs font-medium text-sky-900 dark:border-sky-500/35 dark:bg-sky-500/15 dark:text-sky-300">
+        Operator Produksi · Quality Control (QC) · SOP, K3 &amp; 5S
       </span>
-      <h1 class="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
-        Halo, saya <span class="text-sky-400">Herdian Bagas Mulyana</span>.
+      <h1 class="text-main mx-auto mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
+        Halo, saya <span class="text-sky-700 dark:text-sky-400">Herdian Bagas Mulyana</span>.
       </h1>
-      <p class="mx-auto mt-4 max-w-2xl text-sm text-slate-300 sm:text-base">
-        Lulusan SMK TBSM yang siap kerja <em class="italic">shift</em>, lapangan, maupun penempatan pabrik/gudang di bidang otomotif, manufaktur (otomotif &amp; F&amp;B), serta administrasi sederhana.
+      <p class="text-muted-ui mx-auto mt-4 max-w-2xl text-sm sm:text-base">
+        Lulusan SMK TBSM yang siap untuk posisi <strong class="text-main font-semibold">Operator Produksi</strong> dan <strong class="text-main font-semibold">QC Pabrik</strong> — disiplin SOP/K3 &amp; 5S (<em class="italic">Zero Accident</em>), alat ukur presisi, serta siap kerja <em class="italic">shift</em> 2/3, lapangan, maupun gudang.
       </p>
       <div class="mt-7 flex flex-wrap justify-center gap-2.5 sm:gap-3">
-        <a href="https://wa.me/6283874533944" target="_blank" rel="noreferrer" class="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-300 hover:bg-emerald-500/20">
-          WhatsApp
+        <a href="https://www.linkedin.com/in/herdian-bagas-mulyana-6a3315456/" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-sky-700/40 bg-sky-100 px-4 py-2.5 text-sm font-medium text-sky-900 hover:bg-sky-200 dark:border-sky-500/40 dark:bg-sky-500/15 dark:text-sky-300 dark:hover:bg-sky-500/25">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.76C8 9.76 8.5 9.25 8.5 8.62C8.49 7.98 8 7.49 7.25 7.49C6.5 7.49 6 7.98 6 8.62C6 9.25 6.48 9.76 7.21 9.76H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.48 10.59C14.32 10.59 13.8 11.23 13.51 11.68V10.67H11.3C11.33 11.28 11.3 17.34 11.3 17.34H13.51V13.62C13.51 13.42 13.53 13.22 13.59 13.08C13.75 12.68 14.11 12.27 14.72 12.27C15.52 12.27 15.81 12.88 15.81 13.77V17.34H18Z"/>
+          </svg>
+          <span>LinkedIn</span>
         </a>
-        <a href="mailto:herdian.b.mulyana@gmail.com" class="rounded-lg border border-sky-500/50 bg-sky-500/10 px-4 py-2.5 text-sm font-medium text-sky-300 hover:bg-sky-500/20">
-          Email
+        <a href="https://github.com/herdianbm-id" target="_blank" rel="noreferrer" class="surface-card text-main inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium hover:border-slate-500">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
         </a>
-        <a href="https://www.linkedin.com/in/herdian-bagas-mulyana-6a3315456/" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-700 px-4 py-2.5 text-sm text-slate-200 hover:border-sky-500/60">
-          LinkedIn
-        </a>
-        <a href="https://github.com/herdianbm-id" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-700 px-4 py-2.5 text-sm text-slate-200 hover:border-slate-500">
-          GitHub
-        </a>
-        <a href="./CV_HERDIANBAGASMULYANA_OP.pdf" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-700 px-4 py-2.5 text-sm text-slate-200 hover:border-sky-500/60">
-          Lihat CV (PDF)
+        <a href="./CV_HERDIANBAGASMULYANA_OP.pdf" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-amber-700/45 bg-amber-100 px-4 py-2.5 text-sm font-medium text-amber-950 hover:bg-amber-200 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6M9 17h4"/>
+          </svg>
+          <span>Lihat CV (PDF)</span>
         </a>
       </div>
     </section>
 
-    <section id="tentang" class="grid gap-6 border-t border-slate-800 py-12 md:grid-cols-3">
+    <section id="tentang" class="grid gap-6 border-t py-12 md:grid-cols-3">
       <div class="min-w-0 space-y-2">
-        <h2 class="text-xl font-semibold text-white">Tentang Saya</h2>
-        <p class="text-sm text-slate-400">Kota Depok, Jawa Barat</p>
-        <div class="space-y-1.5 rounded-lg border border-slate-800/80 bg-slate-900/40 p-3 text-xs text-slate-300">
-          <p><span class="text-slate-400">Masuk kerja:</span> Bergabung segera (2 &amp; 3 shift)</p>
-          <p><span class="text-slate-400">SIM / kendaraan:</span> SIM C aktif</p>
-          <p><span class="text-slate-400">Berkas:</span> Ijazah, Sertifikat, Prakerin, CV · SKCK menyusul/lampirkan</p>
+        <h2 class="text-main text-xl font-semibold">Tentang Saya</h2>
+        <p class="text-muted-ui text-sm">Kota Depok, Jawa Barat</p>
+        <div class="surface-card text-main space-y-1.5 rounded-lg border p-3 text-xs">
+          <p><span class="text-muted-ui">Masuk kerja:</span> Bergabung segera (2 &amp; 3 shift)</p>
+          <p><span class="text-muted-ui">SIM / kendaraan:</span> SIM C aktif</p>
+          <p><span class="text-muted-ui">Berkas:</span> Ijazah, Sertifikat, Prakerin, CV · SKCK menyusul/lampirkan</p>
         </div>
       </div>
-      <div class="min-w-0 space-y-4 text-slate-300 md:col-span-2">
+      <div class="text-main min-w-0 space-y-4 md:col-span-2">
         <p class="text-left leading-relaxed">
           Lulusan SMK Bina Warga Lemahabang, Cirebon — Teknik Bisnis Sepeda Motor (2020, rata-rata 82,73). Disiplin menerapkan SOP, K3, dan budaya 5S/5R dengan catatan <em class="italic">Zero Accident</em>, terampil mengoperasikan alat ukur serta perkakas mekanis (<em class="italic">torque wrench</em>, <em class="italic">vernier caliper</em>, <em class="italic">multitester</em>, <em class="italic">impact wrench</em>), melakukan pemeriksaan <em class="italic">Quality Control</em>, dan mendukung pencatatan data kerja sederhana menggunakan MS Office.
         </p>
         <div class="flex flex-wrap gap-2">
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">SMK TBSM 2020 (82,73)</span>
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">SOP · K3 · 5S/5R (Zero Accident)</span>
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">Torque Wrench · Vernier Caliper · Multitester</span>
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">Quality Control &amp; Sortir</span>
-          <span class="rounded bg-slate-900 px-2.5 py-1 text-xs text-slate-300 ring-1 ring-slate-800">MS Office &amp; Pencatatan Data</span>
+          <span class="surface-card text-main rounded border px-2.5 py-1 text-xs">SMK TBSM 2020 (82,73)</span>
+          <span class="surface-card text-main rounded border px-2.5 py-1 text-xs">SOP · K3 · 5S/5R (Zero Accident)</span>
+          <span class="surface-card text-main rounded border px-2.5 py-1 text-xs">Torque Wrench · Vernier Caliper · Multitester</span>
+          <span class="surface-card text-main rounded border px-2.5 py-1 text-xs">Quality Control &amp; Sortir</span>
+          <span class="surface-card text-main rounded border px-2.5 py-1 text-xs">MS Office &amp; Pencatatan Data</span>
         </div>
       </div>
     </section>
 
-    <section class="grid gap-3 border-t border-slate-800 py-8 sm:grid-cols-3">
-      <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        <p class="text-xs text-sky-400">Kesiapan Area</p>
-        <p class="mt-1 text-lg font-semibold text-white">Pabrik &amp; Gudang</p>
-        <p class="mt-0.5 text-xs text-slate-400">Shift 2/3, lapangan &amp; mobilitas</p>
+    <section class="grid gap-3 border-t py-8 sm:grid-cols-3">
+      <div class="surface-card rounded-xl border p-4">
+        <p class="text-xs font-semibold text-sky-700 dark:text-sky-400">Kesiapan Area</p>
+        <p class="text-main mt-1 text-lg font-semibold">Pabrik &amp; Gudang</p>
+        <p class="text-muted-ui mt-0.5 text-xs">Shift 2/3, lapangan &amp; mobilitas</p>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        <p class="text-xs text-sky-400">Rekam Keselamatan</p>
-        <p class="mt-1 text-lg font-semibold text-white">Zero Accident</p>
-        <p class="mt-0.5 text-xs text-slate-400">Fokus area rapi &amp; pemeriksaan mutu</p>
+      <div class="surface-card rounded-xl border p-4">
+        <p class="text-xs font-semibold text-sky-700 dark:text-sky-400">Rekam Keselamatan</p>
+        <p class="text-main mt-1 text-lg font-semibold">Zero Accident</p>
+        <p class="text-muted-ui mt-0.5 text-xs">Fokus area rapi &amp; pemeriksaan mutu</p>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-        <p class="text-xs text-sky-400">Alur Data</p>
-        <p class="mt-1 text-lg font-semibold text-white">Rekap Harian</p>
-        <p class="mt-0.5 text-xs text-slate-400">Stok, log shift &amp; sinkron JSON</p>
+      <div class="surface-card rounded-xl border p-4">
+        <p class="text-xs font-semibold text-sky-700 dark:text-sky-400">Alur Data</p>
+        <p class="text-main mt-1 text-lg font-semibold">Rekap Harian</p>
+        <p class="text-muted-ui mt-0.5 text-xs">Stok, log shift &amp; sinkron JSON</p>
       </div>
     </section>
 
-    <section id="proyek" class="border-t border-slate-800 py-12">
+    <section id="proyek" class="border-t py-12">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h2 class="text-xl font-semibold text-white">Pengalaman &amp; Proyek</h2>
-          <p class="mt-1 text-sm text-slate-400">Filter sektor atau cari judul/alat kerja.</p>
+          <h2 class="text-main text-xl font-semibold">Pengalaman &amp; Proyek</h2>
+          <p class="text-muted-ui mt-1 text-sm">Filter sektor atau cari judul/alat kerja.</p>
         </div>
-        <input id="cari-proyek" type="search" placeholder="Cari pengalaman / alat..." class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none sm:w-60" />
+        <input id="cari-proyek" type="search" placeholder="Cari pengalaman / alat..." class="surface-card text-main w-full rounded-lg border px-3.5 py-2 text-sm placeholder-slate-500 focus:border-sky-500 focus:outline-none sm:w-60" />
       </div>
       <div id="filter-sektor" class="mt-4 flex flex-wrap gap-2">
-        <button type="button" data-sector="all" class="filter-btn rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-medium text-slate-950">Semua</button>
-        <button type="button" data-sector="Otomotif" class="filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60">Otomotif</button>
-        <button type="button" data-sector="Logistik & Manufaktur" class="filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60">Logistik &amp; Manufaktur</button>
-        <button type="button" data-sector="Aplikasi" class="filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60">Aplikasi &amp; Administrasi</button>
+        <button type="button" data-sector="all" class="filter-btn rounded-full bg-sky-600 px-3.5 py-1.5 text-xs font-semibold text-white dark:bg-sky-500 dark:text-slate-950">Semua</button>
+        <button type="button" data-sector="Otomotif" class="filter-btn surface-card text-main rounded-full border px-3.5 py-1.5 text-xs hover:border-sky-500">Otomotif</button>
+        <button type="button" data-sector="Logistik & Manufaktur" class="filter-btn surface-card text-main rounded-full border px-3.5 py-1.5 text-xs hover:border-sky-500">Logistik &amp; Manufaktur</button>
+        <button type="button" data-sector="Aplikasi" class="filter-btn surface-card text-main rounded-full border px-3.5 py-1.5 text-xs hover:border-sky-500">Aplikasi &amp; Administrasi</button>
       </div>
       <div id="daftar-proyek" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="rounded-xl border border-slate-800 bg-slate-900/40 p-5 text-sm text-slate-400">Memuat data...</div>
+        <div class="surface-card text-muted-ui rounded-xl border p-5 text-sm">Memuat data...</div>
       </div>
     </section>
 
-    <section id="fokus" class="border-t border-slate-800 py-12">
-      <h2 class="text-xl font-semibold text-white">Minat, Fokus &amp; Sertifikasi</h2>
-      <p class="mt-1 text-sm text-slate-400">Sertifikasi (2020): Kompetensi Keahlian TBSM, Komputer &amp; Pengolahan Data (MS Office), Akuntansi Dasar &amp; Manajemen Inventaris, General English Course.</p>
+    <section id="fokus" class="border-t py-12">
+      <h2 class="text-main text-xl font-semibold">Minat, Fokus &amp; Sertifikasi</h2>
+      <p class="text-muted-ui mt-1 text-sm">Sertifikasi (2020): Kompetensi Keahlian TBSM, Komputer &amp; Pengolahan Data (MS Office), Akuntansi Dasar &amp; Manajemen Inventaris, General English Course.</p>
       <div class="mt-4 flex flex-wrap gap-2.5">
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Otomotif &amp; Alat Ukur</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Operator Produksi &amp; QC</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Operasional Gudang</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Manufaktur Otomotif &amp; F&amp;B</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900 px-4 py-1.5 text-sm">Administrasi &amp; Aplikasi Sederhana</span>
+        <span class="surface-card text-main rounded-full border px-4 py-1.5 text-sm">Otomotif &amp; Alat Ukur</span>
+        <span class="surface-card text-main rounded-full border px-4 py-1.5 text-sm">Operator Produksi &amp; QC</span>
+        <span class="surface-card text-main rounded-full border px-4 py-1.5 text-sm">Operasional Gudang</span>
+        <span class="surface-card text-main rounded-full border px-4 py-1.5 text-sm">Manufaktur Otomotif &amp; F&amp;B</span>
+        <span class="surface-card text-main rounded-full border px-4 py-1.5 text-sm">Administrasi &amp; Aplikasi Sederhana</span>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800 py-8 text-xs text-slate-400">
+  <footer class="text-muted-ui border-t py-8 text-xs">
     <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
       <div class="min-w-0 space-y-1">
-        <p class="font-medium text-slate-200">Siap Operator Produksi · Operasional Gudang · QC · Otomotif · Manufaktur (Otomotif &amp; F&amp;B)</p>
+        <p class="text-main font-medium">Siap Operator Produksi · Operasional Gudang · QC · Otomotif · Manufaktur (Otomotif &amp; F&amp;B)</p>
         <p>Siap kerja shift / lapangan &amp; ditempatkan di mana saja sesuai kebutuhan perusahaan</p>
-        <p class="text-[11px] text-slate-500">Dokumen PDF mengikuti versi lamaran terbaru di repositori.</p>
+        <p class="text-[11px] opacity-80">Dokumen PDF mengikuti versi lamaran terbaru di repositori.</p>
       </div>
       <div class="flex shrink-0 flex-wrap items-center gap-2.5 sm:gap-3">
-        <a href="./CV_HERDIANBAGASMULYANA_OP.pdf" download="CV_HERDIANBAGASMULYANA_OP.pdf" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-slate-200 hover:border-sky-500/60">
+        <a href="./CV_HERDIANBAGASMULYANA_OP.pdf" download="CV_HERDIANBAGASMULYANA_OP.pdf" class="surface-card text-main rounded-lg border px-3 py-1.5 hover:border-sky-500">
           Unduh CV
         </a>
-        <button id="copy-email" type="button" data-email="herdian.b.mulyana@gmail.com" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-slate-200 hover:border-sky-500/60">
+        <button id="copy-email" type="button" data-email="herdian.b.mulyana@gmail.com" class="surface-card text-main rounded-lg border px-3 py-1.5 hover:border-sky-500">
           Salin Email
         </button>
       </div>
     </div>
-    <div class="mx-auto mt-5 flex max-w-5xl flex-col justify-between gap-2 border-t border-slate-900 px-4 pt-4 text-[11px] text-slate-500 sm:flex-row sm:px-5">
+    <div class="mx-auto mt-5 flex max-w-5xl flex-col justify-between gap-2 border-t px-4 pt-4 text-[11px] sm:flex-row sm:px-5">
       <span>Sumber data proyek: data/proyek.json (dengan fallback data CV lokal)</span>
       <span>© <span id="tahun-footer">2026</span> Herdian Bagas Mulyana</span>
     </div>
   </footer>
 
   <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-judul">
-    <div class="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-6">
+    <div class="surface-card w-full max-w-md rounded-xl border p-6">
       <div class="flex items-center justify-between gap-2">
-        <p id="modal-sektor" class="text-xs text-sky-400"></p>
-        <span id="modal-status" class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-[11px] text-slate-300"></span>
+        <p id="modal-sektor" class="text-xs font-semibold text-sky-700 dark:text-sky-400"></p>
+        <span id="modal-status" class="surface-soft text-main rounded-full border px-2.5 py-0.5 text-[11px]"></span>
       </div>
-      <h3 id="modal-judul" class="mt-1 break-words text-lg font-semibold text-white"></h3>
-      <p id="modal-desk" class="mt-2 break-words text-sm text-slate-300"></p>
-      <div class="mt-4 space-y-1.5 rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs text-slate-300">
-        <p><span class="text-slate-400">Peran:</span> <span id="modal-role">-</span></p>
-        <p><span class="text-slate-400">Alat:</span> <span id="modal-tools">-</span></p>
-        <p><span class="text-slate-400">Hasil:</span> <span id="modal-outcome">-</span></p>
+      <h3 id="modal-judul" class="text-main mt-1 break-words text-lg font-semibold"></h3>
+      <p id="modal-desk" class="text-muted-ui mt-2 break-words text-sm"></p>
+      <div class="surface-soft text-main mt-4 space-y-1.5 rounded-lg border p-3 text-xs">
+        <p><span class="text-muted-ui">Peran:</span> <span id="modal-role">-</span></p>
+        <p><span class="text-muted-ui">Alat:</span> <span id="modal-tools">-</span></p>
+        <p><span class="text-muted-ui">Hasil:</span> <span id="modal-outcome">-</span></p>
       </div>
       <div class="mt-5 flex justify-end gap-2">
-        <button id="modal-tutup" type="button" onclick="tutupModal()" class="rounded-lg border border-slate-700 px-3 py-1.5 text-sm">Tutup</button>
-        <a id="modal-link" href="#" target="_blank" rel="noreferrer" class="hidden rounded-lg bg-sky-500 px-3 py-1.5 text-sm font-medium text-slate-950">Buka GitHub</a>
+        <button id="modal-tutup" type="button" onclick="tutupModal()" class="surface-card text-main rounded-lg border px-3 py-1.5 text-sm">Tutup</button>
+        <a id="modal-link" href="#" target="_blank" rel="noreferrer" class="hidden rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-semibold text-white dark:bg-sky-500 dark:text-slate-950">Buka GitHub</a>
       </div>
     </div>
   </div>
@@ -258,15 +322,42 @@
     let sektorAktif = "all";
     let pemicuModalTerakhir = null;
 
+    function syncThemeIcons() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const sun = document.getElementById("icon-sun");
+      const moon = document.getElementById("icon-moon");
+      if (sun && moon) {
+        sun.classList.toggle("hidden", !isDark);
+        moon.classList.toggle("hidden", isDark);
+      }
+    }
+
+    const themeToggle = document.getElementById("theme-toggle");
+    if (themeToggle) {
+      syncThemeIcons();
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch {}
+        syncThemeIcons();
+        renderProyek();
+      });
+    }
+
     function statusBadgeClass(statusText) {
       const s = (statusText || "").toLowerCase();
       if (s.includes("dokumentasi") || s.includes("selesai")) {
-        return "rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-300";
+        return "rounded-full border border-emerald-700/40 bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300";
       }
       if (s.includes("pengembangan") || s.includes("proses")) {
-        return "rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] text-amber-300";
+        return "rounded-full border border-amber-700/40 bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300";
       }
-      return "rounded-full border border-slate-700 bg-slate-950/70 px-2 py-0.5 text-[10px] text-slate-300";
+      return "surface-soft text-main rounded-full border px-2 py-0.5 text-[10px] font-medium";
+    }
+
+    function filterBtnClass(aktif) {
+      return aktif
+        ? "filter-btn rounded-full bg-sky-600 px-3.5 py-1.5 text-xs font-semibold text-white dark:bg-sky-500 dark:text-slate-950"
+        : "filter-btn surface-card text-main rounded-full border px-3.5 py-1.5 text-xs hover:border-sky-500";
     }
 
     function sanitasiURL(url) {
@@ -284,10 +375,7 @@
       const inputCari = document.getElementById("cari-proyek");
       if (inputCari) inputCari.value = "";
       document.querySelectorAll(".filter-btn").forEach((b) => {
-        const aktif = b.dataset.sector === "all";
-        b.className = aktif
-          ? "filter-btn rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-medium text-slate-950"
-          : "filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60";
+        b.className = filterBtnClass(b.dataset.sector === "all");
       });
       renderProyek();
     }
@@ -304,14 +392,14 @@
       if (!filtered.length) {
         wadah.innerHTML = "";
         const box = document.createElement("div");
-        box.className = "rounded-xl border border-slate-800 bg-slate-900/40 p-5 text-sm text-slate-400 sm:col-span-2 lg:col-span-3";
+        box.className = "surface-card text-muted-ui rounded-xl border p-5 text-sm sm:col-span-2 lg:col-span-3";
 
         const msg = document.createElement("p");
         msg.textContent = "Tidak ada data yang cocok dengan filter atau pencarian.";
 
         const btnReset = document.createElement("button");
         btnReset.type = "button";
-        btnReset.className = "mt-3 rounded-lg border border-sky-500/50 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-300 hover:bg-sky-500/20";
+        btnReset.className = "mt-3 rounded-lg border border-sky-700/40 bg-sky-100 px-3 py-1.5 text-xs font-medium text-sky-900 hover:bg-sky-200 dark:border-sky-500/50 dark:bg-sky-500/15 dark:text-sky-300";
         btnReset.textContent = "Reset Filter";
         btnReset.addEventListener("click", resetFilterProyek);
 
@@ -324,14 +412,14 @@
       filtered.forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "flex min-w-0 flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-5 text-left hover:border-sky-500/60";
+        btn.className = "surface-card flex min-w-0 flex-col justify-between rounded-xl border p-5 text-left hover:border-sky-500";
 
         const top = document.createElement("div");
         const row = document.createElement("div");
         row.className = "flex items-center justify-between gap-2";
 
         const badge = document.createElement("span");
-        badge.className = "text-xs text-sky-400";
+        badge.className = "text-xs font-semibold text-sky-700 dark:text-sky-400";
         badge.textContent = item.sector;
 
         const status = document.createElement("span");
@@ -341,17 +429,17 @@
         row.append(badge, status);
 
         const h3 = document.createElement("h3");
-        h3.className = "mt-2 break-words font-semibold text-white";
+        h3.className = "text-main mt-2 break-words font-semibold";
         h3.textContent = item.title;
 
         const p = document.createElement("p");
-        p.className = "mt-2 break-words text-xs text-slate-400";
+        p.className = "text-muted-ui mt-2 break-words text-xs";
         p.textContent = item.tools ? `Alat: ${item.tools}` : "Klik untuk melihat detail.";
 
         top.append(row, h3, p);
 
         const foot = document.createElement("span");
-        foot.className = "mt-4 text-xs text-sky-300/90";
+        foot.className = "mt-4 text-xs font-medium text-sky-700 dark:text-sky-300";
         foot.textContent = "Lihat detail →";
 
         btn.append(top, foot);
@@ -411,10 +499,7 @@
       btn.addEventListener("click", () => {
         sektorAktif = btn.dataset.sector;
         document.querySelectorAll(".filter-btn").forEach((b) => {
-          const aktif = b.dataset.sector === sektorAktif;
-          b.className = aktif
-            ? "filter-btn rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-medium text-slate-950"
-            : "filter-btn rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs text-slate-200 hover:border-sky-500/60";
+          b.className = filterBtnClass(b.dataset.sector === sektorAktif);
         });
         renderProyek();
       });
