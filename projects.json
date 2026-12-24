@@ -1,0 +1,23 @@
+[
+  {
+    "id": "servis-unit",
+    "title": "Checklist Servis & Unit",
+    "sector": "Otomotif",
+    "summary": "Form sederhana untuk mendata riwayat perawatan kendaraan dan jadwal cek berkala.",
+    "repo": "https://github.com/usernamekamu"
+  },
+  {
+    "id": "log-shift",
+    "title": "Log Shift Manufaktur",
+    "sector": "Manufaktur Otomotif & F&B",
+    "summary": "Pencatatan output harian, temuan lini produksi, dan serah terima antar-shift.",
+    "repo": "https://github.com/usernamekamu"
+  },
+  {
+    "id": "stok-bahan",
+    "title": "Kontrol Stok Bahan Baku",
+    "sector": "Aplikasi Sederhana",
+    "summary": "Web app ringan untuk memantau stok masuk/keluar, batch, dan rekap CSV.",
+    "repo": "https://github.com/usernamekamu"
+  }
+]
